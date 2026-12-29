@@ -8,4 +8,7 @@ repository = "https://github.com/SuperInstance/ant-colony"
 keywords = ["ant-colony", "optimization", "tsp", "metaheuristic", "algorithms"]
 categories = ["algorithms", "science"]
 
+homepage = "https://github.com/SuperInstance/ant-colony"
+documentation = "https://docs.rs/ant-colony"
+readme = "README.md"
 [dependencies]
