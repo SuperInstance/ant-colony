@@ -20,12 +20,13 @@ lists where each solver differs from its paper.
 
 ## Quick start
 
-Version 0.2.0 is not published on crates.io, so depend on the repository:
-
 ```toml
 [dependencies]
-ant-colony = { git = "https://github.com/SuperInstance/ant-colony" }
+ant-colony = "0.2"
 ```
+
+Version 0.1.0 on crates.io has the solver faults listed in the
+[changelog](CHANGELOG.md); use 0.2.0 or later.
 
 ```rust
 use ant_colony::tsp::build_distance_matrix;
