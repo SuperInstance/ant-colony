@@ -1,6 +1,6 @@
 [package]
 name = "ant-colony"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Ant colony optimization with pheromone trails, ACS, MMAS, and TSP solving"
 license = "MIT"
@@ -8,7 +8,6 @@ repository = "https://github.com/SuperInstance/ant-colony"
 keywords = ["ant-colony", "optimization", "tsp", "metaheuristic", "algorithms"]
 categories = ["algorithms", "science"]
 
-homepage = "https://github.com/SuperInstance/ant-colony"
 documentation = "https://docs.rs/ant-colony"
 readme = "README.md"
 [dependencies]

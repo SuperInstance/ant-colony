@@ -34,11 +34,11 @@ def save(svg, name):
 s = Svg(760, 270, "The ant colony loop",
         "Each iteration: every ant builds a tour with the random-proportional rule, "
         "then all trails evaporate by a factor 1 - rho, then ants deposit pheromone "
-        "inversely proportional to tour length.")
+        "inversely proportional to tour length on every edge of their closed tour.")
 s.box(24, 40, 220, 120, "1. Build tours", ["each ant starts at a city,", "picks the next city j with", "weight τ(i,j)^α · (1/d(i,j))^β"],
       accent=SERIES[0])
 s.box(270, 40, 220, 120, "2. Evaporate", ["every trail shrinks:", "τ ← (1 − ρ) · τ", "old choices fade"], accent=SERIES[1])
-s.box(516, 40, 220, 120, "3. Deposit", ["each tour adds", "Δτ = 1 / L(tour)", "short tours add more"], accent=SERIES[2])
+s.box(516, 40, 220, 120, "3. Deposit", ["each tour adds Δτ = 1 / L", "to every edge it uses,", "the way home included"], accent=SERIES[2])
 s.arrow(246, 100, 268, 100)
 s.arrow(492, 100, 514, 100)
 s.arrow(626, 162, 134, 162, curve=-70)
