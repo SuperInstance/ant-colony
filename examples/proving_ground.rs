@@ -134,7 +134,7 @@ fn as_with_snapshots(
                 best_len = l;
                 best = t.clone();
             }
-            pm.deposit(&t, 1.0 / l);
+            pm.deposit_tour(&t, 1.0 / l);
         }
         if snaps.contains(&it) {
             out.push((it, pm.trails.clone(), best.clone()));
@@ -277,10 +277,10 @@ fn main() {
     // (a) ACS q0: same seed, q0 = 0.0 versus 0.9.
     let q_lo = ACS::new(n_big, alpha, beta, rho, 0.0, 0.1).run(&d, 60, &mut SimpleRng::new(3));
     let q_hi = ACS::new(n_big, alpha, beta, rho, 0.9, 0.1).run(&d, 60, &mut SimpleRng::new(3));
-    let q0_no_effect = q_lo == q_hi;
-    // (b) deposit on the closing edge of a tour.
+    let q0_matters = q_lo != q_hi;
+    // (b) deposit_tour reaches the closing edge of a tour.
     let mut pm = PheromoneMatrix::new(4, 0.0, 0.1);
-    pm.deposit(&[0, 1, 2, 3], 1.0);
+    pm.deposit_tour(&[0, 1, 2, 3], 1.0);
     let closing = pm.get(3, 0);
     let inner = pm.get(2, 3);
 
@@ -307,7 +307,7 @@ fn main() {
             .collect();
         let tw: Vec<String> = two.iter().map(|x| x.to_string()).collect();
         println!(
-            "{{\"coords\":[{}],\"curves\":{{\"as\":{},\"acs\":{},\"mmas\":{}}},\"nn\":{nn_len:.4},\"two_opt\":{two_len:.4},\"reference\":{ref_len:.4},\"two_opt_tour\":[{}],\"snapshots\":[{}],\"gaps\":[{}],\"q0_no_effect\":{q0_no_effect},\"closing_edge\":{closing},\"inner_edge\":{inner}}}",
+            "{{\"coords\":[{}],\"curves\":{{\"as\":{},\"acs\":{},\"mmas\":{}}},\"nn\":{nn_len:.4},\"two_opt\":{two_len:.4},\"reference\":{ref_len:.4},\"two_opt_tour\":[{}],\"snapshots\":[{}],\"gaps\":[{}],\"q0_matters\":{q0_matters},\"closing_edge\":{closing},\"inner_edge\":{inner}}}",
             c.join(","),
             json_vec(&as_curve),
             json_vec(&acs_curve),
@@ -353,8 +353,25 @@ fn main() {
     println!(
         "- manual Ant System loop equals TSPSolver::solve: {manual_best:.4} = {solver_best:.4}"
     );
-    println!("- ACS with q0 = 0.0 and q0 = 0.9 give identical results: {q0_no_effect}");
-    println!("- deposit(&[0,1,2,3], 1.0): inner edge 2-3 = {inner}, closing edge 3-0 = {closing}");
+    println!(
+        "- ACS with q0 = 0.0 and q0 = 0.9 give different results: {q0_matters} (q0 0.0: {:.2}, q0 0.9: {:.2})",
+        q_lo.1, q_hi.1
+    );
+    println!(
+        "- deposit_tour(&[0,1,2,3], 1.0): inner edge 2-3 = {inner}, closing edge 3-0 = {closing}"
+    );
+    println!("\nConvergence ({n_big} cities, {n_big} ants, {iters} iterations): last improvement");
+    for (name, c) in [
+        ("Ant System", &as_curve),
+        ("ACS", &acs_curve),
+        ("MMAS", &mmas_curve),
+    ] {
+        println!(
+            "- {name}: iteration {} ({:.2})",
+            last_improvement(c),
+            c[iters - 1]
+        );
+    }
     println!("\nStagnation (Ant System, 30 cities, 30 ants, 300 iterations):");
     println!(
         "- alpha 1, beta 3: best {long_best:.2}, last improvement at iteration {}, distinct tours in the last iteration: {long_distinct}",

@@ -1,6 +1,6 @@
 //! TSP solver utilities and problem construction.
 
-use crate::colony::{DistanceMatrix, tour_length};
+use crate::colony::{tour_length, DistanceMatrix};
 use crate::pheromone::PheromoneMatrix;
 use crate::rng::SimpleRng;
 
@@ -33,7 +33,14 @@ pub struct TSPSolver {
 
 impl TSPSolver {
     pub fn new(num_ants: usize, alpha: f64, beta: f64, rho: f64, iterations: usize) -> Self {
-        Self { num_ants, alpha, beta, rho, iterations, elitist_ants: 0 }
+        Self {
+            num_ants,
+            alpha,
+            beta,
+            rho,
+            iterations,
+            elitist_ants: 0,
+        }
     }
 
     pub fn with_elitism(mut self, n: usize) -> Self {
@@ -42,8 +49,18 @@ impl TSPSolver {
     }
 
     /// Solve TSP given a distance matrix.
+    ///
+    /// Each iteration: evaporate every trail, let each ant build a closed tour
+    /// and deposit `1 / L` on all of its edges (closing edge included), then,
+    /// with elitism, deposit `elitist_ants / L_best` on the best tour so far.
+    /// Returns the best tour found and its length; an empty matrix gives
+    /// `(vec![], 0.0)`. With zero ants or zero iterations the result is the
+    /// tour `0, 1, ..., n-1` and its length.
     pub fn solve(&self, dist: &DistanceMatrix, rng: &mut SimpleRng) -> (Vec<usize>, f64) {
         let n = dist.len();
+        if n == 0 {
+            return (Vec::new(), 0.0);
+        }
         let initial = 1.0 / n as f64;
         let mut pheromone = PheromoneMatrix::new(n, initial, self.rho);
 
@@ -66,13 +83,13 @@ impl TSPSolver {
                 }
 
                 let deposit = 1.0 / length;
-                pheromone.deposit(&tour, deposit);
+                pheromone.deposit_tour(&tour, deposit);
             }
 
             // Elitist ants deposit extra
             if self.elitist_ants > 0 {
                 let deposit = self.elitist_ants as f64 / best_length;
-                pheromone.deposit(&best_tour, deposit);
+                pheromone.deposit_tour(&best_tour, deposit);
             }
         }
 

@@ -20,7 +20,7 @@ fn main() {
         .solve(&dist, &mut rng);
     println!("Ant System   length {len:8.3}  tour {tour:?}");
 
-    // Ant Colony System: q0 is accepted but not used by this version (see README).
+    // Ant Colony System: q0 = 0.9 takes the best-looking step outright 90% of the time, phi = 0.1.
     let mut rng = SimpleRng::new(42);
     let (tour, len) = ACS::new(12, 1.0, 3.0, 0.1, 0.9, 0.1).run(&dist, 100, &mut rng);
     println!("ACS          length {len:8.3}  tour {tour:?}");
