@@ -3,7 +3,7 @@
 All notable changes to this crate. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0, a minor bump (0.1 to 0.2) may change behaviour.
 
-## 0.2.0 (unreleased, not published on crates.io)
+## 0.2.0 (2027-01-01)
 
 The solvers now do what their papers describe. The public API is unchanged except for two
 additions, but every solver returns different tours and lengths for the same seed than 0.1.0
